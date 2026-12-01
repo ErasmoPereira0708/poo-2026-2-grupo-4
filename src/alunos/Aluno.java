@@ -1,6 +1,6 @@
 package alunos;
 
-// classe mãe
+
 
 public abstract class Aluno {
     private String nome;
@@ -31,12 +31,31 @@ public abstract class Aluno {
     }
 
     public String consultarCpf(){
-        return this.cpf; // 
+        return this.cpf; 
     }
 
     public int consultarIdade(){
         return this.idade;
     }
 
-    public abstract double percentualDeDesconto(); //metodo abstrato
+    public abstract double percentualDeDesconto(); 
+
+    public void alterarNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome inválido");
+        }
+        this.nome = nome.trim();
+    }
+
+    public void alterarIdade(int idade) {
+        if (idade < 7) {
+            throw new IllegalArgumentException("Idade insuficiente");
+        }
+        this.idade = idade;
+    }
+
+    
+    public String descrever() {
+        return getClass().getSimpleName() + " | " + nome + " | CPF: " + cpf + " | Idade: " + idade + " | Desconto: " + Math.round(percentualDeDesconto() * 100) + "%";
+    }
 }
