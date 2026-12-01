@@ -70,7 +70,8 @@ public class Academia {
             return "Atividade já cadastrada";
         }
 
-        atividades.add(atividade); // ALTERADO (Menu): sem instanceof; o Menu põe Natação/Pilates também em turmas (cadastrarTurma)
+        atividades.add(atividade); // ALTERADO (Menu): sem instanceof; o Menu põe Natação/Pilates também em turmas
+                                   // (cadastrarTurma)
 
         return "Atividade cadastrada: " + atividade.descrever();
     }
@@ -113,7 +114,7 @@ public class Academia {
             return "Atividade não encontrada";
         }
 
-        at.alterarNome(nome); 
+        at.alterarNome(nome);
         at.alterarValorBase(valorBase);
 
         return "Atividade alterada: " + at.descrever();
@@ -144,7 +145,8 @@ public class Academia {
             return "Atividade não encontrada";
         }
 
-        // ALTERADO (Menu): não remove o que está em uso; sem instanceof (remove das duas listas)
+        // ALTERADO (Menu): não remove o que está em uso; sem instanceof (remove das
+        // duas listas)
         for (Matricula m : matriculas) {
             if (m.possuiAtividade(at) || m.getTurmas().contains(at)) {
                 return "Atividade em uso por matrículas. Não pode ser removida";
