@@ -4,6 +4,7 @@ import alunos.Aluno;
 import atividades.Atividade;
 import java.util.ArrayList;
 import java.util.List;
+import turmas.ComTurma;
 
 
 public class Matricula {
@@ -12,6 +13,7 @@ private int codigo;
 private Aluno aluno; 
 private List<Atividade> atividades;
 private boolean ativa;
+private List<ComTurma> turmas;
 
 public Matricula(Aluno aluno) {
     if(aluno == null){
@@ -21,6 +23,7 @@ public Matricula(Aluno aluno) {
     this.aluno = aluno;
     this.atividades = new ArrayList <>();
     this.ativa = true;
+    this.turmas = new ArrayList <>();
 }
 
 public int getCodigo() {
@@ -37,6 +40,10 @@ public boolean verificacaoAtiva() {
 
 public List<Atividade> getAtividades() {
     return new ArrayList<>(atividades);
+}
+
+public List<ComTurma> getTurmas() {
+    return  new ArrayList<>(turmas);
 }
 
 public boolean possuiAtividade(Atividade atividade){ 
@@ -59,6 +66,30 @@ public boolean removerAtividade(Atividade atividade) {
         return atividades.remove(atividade);
     }
 
+public void adicionarTurma(ComTurma turma){
+    if(turma == null){
+        throw new IllegalArgumentException("Turma Inválida");
+    }
+    if (!this.ativa){
+        throw new IllegalStateException("Matrícula Trancada");
+    }
+    if(!turmas.contains(turma)){
+        turmas.add(turma);
+    }
+    if(turma instanceof Atividade && !atividades.contains(turma)){
+        atividades.add((Atividade)turma);
+    }
+}
+public boolean removerTurma(ComTurma turma){
+    if(turma == null){
+        return  false;
+    }
+    boolean removida = turmas.remove(turma);
+    if(turma instanceof Atividade){
+        atividades.remove(turma);
+    }
+    return removida;
+}
     public void trancar(){
         this.ativa = false;
     }
