@@ -12,4 +12,18 @@ public class AlunoSenior extends Aluno{
     public double percentualDeDesconto(){
         return 0.30;
     }
+    
+    @Override
+    public String consultarTipo(){
+        return "Senior";
+    }
+
+     @Override
+    public String descricaoBeneficio(){
+        return "Desconto de 30% para seniors";
+    }
+
+    public boolean possuiPrioridade(){
+        return consultarIdade() >= 60;
+    }
 }

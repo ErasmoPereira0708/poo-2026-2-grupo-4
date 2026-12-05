@@ -27,7 +27,7 @@ public abstract class Aluno {
     }
 
     public String consultarNome() {
-        return this.nome;
+        return this.nome.trim();
     }
 
     public String consultarCpf(){
@@ -37,8 +37,12 @@ public abstract class Aluno {
     public int consultarIdade(){
         return this.idade;
     }
+    public abstract double percentualDeDesconto();
 
-    public abstract double percentualDeDesconto(); 
+    public abstract String consultarTipo();
+
+    public abstract String descricaoBeneficio();
+
 
     public void alterarNome(String nome) {
         if (nome == null || nome.isBlank()) {
@@ -54,6 +58,84 @@ public abstract class Aluno {
         this.idade = idade;
     }
 
+     public boolean ehMaiorDeIdade() {
+        return idade >= 18;
+    }
+
+    public boolean ehMenorDeIdade() {
+        return idade < 18;
+    }
+
+    public String consultarPrimeiroNome() {
+        String[] partes = nome.trim().split(" ");
+        return partes[0];
+    }
+
+    public String consultarSobrenome() {
+        String[] partes = nome.trim().split(" ");
+        if (partes.length == 1) {
+            return "";
+        }
+        return partes[partes.length - 1];
+    }
+
+    public String consultarNomeEmMaiusculo() {
+        return nome.toUpperCase();
+    }
+
+    public String consultarCpfFormatado() {
+        return cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "-" + cpf.substring(9, 11);
+    }
+
+    public boolean cpfConfere(String outroCpf) {
+        return cpf.equals(outroCpf);
+    }
+
+    public String consultarFaixaEtaria() {
+        if (idade < 12) {
+            return "Criança";
+        }
+        if (idade < 18) {
+            return "Adolescente";
+        }
+        if (idade < 60) {
+            return "Adulto";
+        }
+        return "Idoso";
+    }
+
+    public int anosParaCompletar(int idadeAlvo) {
+        if (idadeAlvo <= idade) {
+            return 0;
+        }
+        return idadeAlvo - idade;
+    }
+
+    public boolean possuiDesconto() {
+        return percentualDeDesconto() > 0;
+    }
+
+    public String consultarDescontoEmTexto() {
+        return Math.round(percentualDeDesconto() * 100) + "%";
+    }
+
+    public double calcularValorComDesconto(double valor) {
+        if (valor < 0) {
+            throw new IllegalArgumentException("Valor inválido");
+        }
+        return valor * (1.0 - percentualDeDesconto());
+    }
+
+    public double calcularEconomia(double valor) {
+        if (valor < 0) {
+            throw new IllegalArgumentException("Valor inválido");
+        }
+        return valor * percentualDeDesconto();
+    }
+
+    public String consultarResumo() {
+        return consultarPrimeiroNome() + " (" + consultarTipo() + ", " + consultarFaixaEtaria() + ")";
+    }
     
     public String descrever() {
         return getClass().getSimpleName() + " | " + nome + " | CPF: " + cpf + " | Idade: " + idade + " | Desconto: " + Math.round(percentualDeDesconto() * 100) + "%";
