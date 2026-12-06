@@ -15,7 +15,7 @@ public class AlunoEstudante extends Aluno{
 
      @Override
     public String consultarTipo(){
-        return "Regular";
+        return "Estudante";
     }
 
     @Override
