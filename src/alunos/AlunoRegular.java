@@ -19,6 +19,6 @@ public class AlunoRegular extends Aluno{
 
     @Override
     public String descricaoBeneficio(){
-        return "Desconto de 20% para estudantes";
+        return "Sem desconto";
     }
 }
