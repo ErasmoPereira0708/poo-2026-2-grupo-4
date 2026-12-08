@@ -14,11 +14,11 @@ public class AlunoRegular extends Aluno{
     }
     @Override
     public String consultarTipo(){
-        return "Estudante";
+        return "Regular";
     }
 
     @Override
     public String descricaoBeneficio(){
-        return "Desconto de 20% para estudantes";
+        return "Sem desconto";
     }
 }
