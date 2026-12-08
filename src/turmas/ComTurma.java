@@ -14,7 +14,6 @@ public interface ComTurma {
         return vagasDisponiveis() > 0;
     }
 
-
     default boolean estaLotada() {
         return !temVagaDisponivel();
     }
@@ -34,14 +33,13 @@ public interface ComTurma {
 
         for (int i = 0; i < quantidade; i++) {
             if (!ocuparVaga()) {
-                liberarVagas(i); // desfaz as vagas já ocupadas
+                liberarVagas(i);
                 return false;
             }
         }
         return true;
     }
 
- 
     default int liberarVagas(int quantidade) {
         int liberadas = 0;
         while (liberadas < quantidade && liberarVaga()) {
